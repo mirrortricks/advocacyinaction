@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preventing Therapist Drift & Fostering Community — 5-Slide Deck</title>
+  <style>
+    :root {
+      --bg: #f6f8f4;
+      --surface: #ffffff;
+      --moss-dark: #2d4732;
+      --moss-main: #4a6b4e;
+      --moss-light: #8da683;
+      --moss-tint: #edf2ea;
+      --text-main: #1f2b21;
+      --text-muted: #526355;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top bar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-bottom: 1.5px solid var(--moss-light);
+      background: var(--surface);
+      font-size: 0.875rem;
+      color: var(--moss-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .deck-title {
+      font-weight: 600;
+    }
+
+    .slide-counter {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--moss-main);
+    }
+
+    /* Main stage */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 860px;
+      background: var(--surface);
+      border: 2px solid var(--moss-main);
+      border-radius: 12px;
+      padding: 3rem 3.5rem;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1.5px dashed var(--moss-light);
+    }
+
+    .icon-frame {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      border: 1.5px solid var(--moss-main);
+      border-radius: 10px;
+      background: var(--moss-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-frame img {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .slide-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--moss-main);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.25;
+      color: var(--moss-dark);
+      font-weight: 700;
+    }
+
+    ul.outline-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    ul.outline-list li {
+      position: relative;
+      padding-left: 1.75rem;
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    ul.outline-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62rem;
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--moss-main);
+      border-radius: 50%;
+      background: var(--moss-tint);
+    }
+
+    strong {
+      color: var(--moss-dark);
+      font-weight: 600;
+    }
+
+    /* Footer controls */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1.5px solid var(--moss-light);
+      background: var(--surface);
+    }
+
+    .nav-btn {
+      appearance: none;
+      background: var(--surface);
+      color: var(--moss-dark);
+      border: 1.5px solid var(--moss-main);
+      border-radius: 6px;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--moss-main);
+      color: #ffffff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .dots {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid var(--moss-main);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .dot.active {
+      background: var(--moss-main);
+      transform: scale(1.15);
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 680px) {
+      main {
+        padding: 1rem;
+      }
+      .slide {
+        padding: 1.75rem 1.5rem;
+      }
+      .slide-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+      }
+      h1 {
+        font-size: 1.35rem;
+      }
+      ul.outline-list li {
+        font-size: 1rem;
+      }
+      .hint {
+        display: none;
+      }
+    }
+
+    @media print {
+      body {
+        height: auto;
+        overflow: visible;
+        background: #ffffff;
+      }
+      header, footer, .hint {
+        display: none;
+      }
+      main {
+        display: block;
+        padding: 0;
+      }
+      .slide {
+        display: block !important;
+        page-break-after: always;
+        max-width: 100%;
+        margin: 0 0 2rem 0;
+        border: 1.5px solid var(--moss-main);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="deck-title">Preventing Therapist Drift &amp; Fostering Community Through Continuing Education</div>
+    <div class="slide-counter" id="slideCounter">1 / 5</div>
+  </header>
+
+  <main>
+    <!-- Slide 1 -->
+    <section class="slide active" aria-label="Slide 1">
+      <div class="slide-header">
+        <div class="icon-frame">
+          <img src="https://api.iconify.design/lucide:compass.svg?color=%232d4732" alt="Compass icon representing professional direction and identity" />
+        </div>
+        <div>
+          <div class="slide-kicker">Theme 01</div>
+          <h1>Professional Identity, Therapist Drift, and the AI Problem</h1>
+        </div>
+      </div>
+      <ul class="outline-list">
+        <li>Therapy is never practiced in isolation; it is anchored by an interconnected system of supervision, ethics, and evidence-based practices that create a "felt support" of professional identity.</li>
+        <li>When post-graduate clinicians become disconnected or unsupervised, they face two risks: professional isolation and <strong>therapist drift</strong>—relying on personal intuition at the expense of ethics and evidence-based methods (Waller &amp; Turner, 2016).</li>
+        <li>Rather than a box-checking chore, continuing education is positioned as a bridge back to purposeful practice, specifically applied here to address how AI impacts professional identity and how a lack of AI competency can accelerate drift.</li>
+      </ul>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" aria-label="Slide 2">
+      <div class="slide-header">
+        <div class="icon-frame">
+          <img src="https://api.iconify.design/lucide:users.svg?color=%232d4732" alt="Users icon representing group collaboration" />
+        </div>
+        <div>
+          <div class="slide-kicker">Theme 02</div>
+          <h1>Serendipitous Collaboration Across Worldviews</h1>
+        </div>
+      </div>
+      <ul class="outline-list">
+        <li>The project began organically after a lively ethics CEU event, where an emailed apology to two other "loud voices" sparked monthly meetings between Aaron (AI skeptic), Erik Schoen (moderate), and Ron Toft (AI progressive).</li>
+        <li>By intentionally working across those differing perspectives, the group co-authored a Nevada Systemic Counselors Coalition newsletter article advocating that counselors must build AI competence simply because clients are already using it.</li>
+      </ul>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" aria-label="Slide 3">
+      <div class="slide-header">
+        <div class="icon-frame">
+          <img src="https://api.iconify.design/lucide:message-circle.svg?color=%232d4732" alt="Message circle icon representing low-stakes discussion" />
+        </div>
+        <div>
+          <div class="slide-kicker">Theme 03</div>
+          <h1>Choosing a Low-Stakes Format for "AI-Avoidant" Clinicians</h1>
+        </div>
+      </div>
+      <ul class="outline-list">
+        <li>Guided by an informal goal to reach "AI-avoidant" clinicians and highlight the inescapable realities of AI, the trio brainstormed creative outreach options—from AI movie screenings and discussions to journal articles and community needs surveys.</li>
+        <li>After Erik stepped away to pursue retirement studies in jazz piano, Aaron and Ron narrowed their focus to a CEU roundtable, choosing the format specifically because its low-stakes environment makes participation more approachable.</li>
+      </ul>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide" aria-label="Slide 4">
+      <div class="slide-header">
+        <div class="icon-frame">
+          <img src="https://api.iconify.design/lucide:calendar-check.svg?color=%232d4732" alt="Calendar check icon representing scheduled CEU event" />
+        </div>
+        <div>
+          <div class="slide-kicker">Theme 04</div>
+          <h1>Executing the Roundtable and Building Accessible CEU Infrastructure</h1>
+        </div>
+      </div>
+      <ul class="outline-list">
+        <li>Moving from concept to execution, the inaugural roundtable was scheduled for December 18, 2026, complete with three curated research articles, a partial outline, and full CEU justification documentation.</li>
+        <li>To remove financial barriers for AI-avoidant clinicians, the event was designed to be completely free. This effort also led Aaron to register his private practice as a Nevada CEU provider—enabling future free or charitably priced trainings and prompting a formal CEU vision and mission.</li>
+      </ul>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" aria-label="Slide 5">
+      <div class="slide-header">
+        <div class="icon-frame">
+          <img src="https://api.iconify.design/lucide:sprout.svg?color=%232d4732" alt="Sprout icon representing servant leadership and mentorship growth" />
+        </div>
+        <div>
+          <div class="slide-kicker">Theme 05</div>
+          <h1>Servant Leadership, Mentorship, and Widening the Stakeholder Lens</h1>
+        </div>
+      </div>
+      <ul class="outline-list">
+        <li>Grounded in servant leadership and Fiedler's contingency model (Lewis, 2012), Aaron leveraged his positional authority as an experienced, licensed clinician to share power with Ron, who is still working toward full licensure—inviting him to co-write and co-run this event and lead the learning goals for the next one.</li>
+        <li>Reflecting on the process, the core leadership lesson is the need to continuously widen one's lens to account for all impacted stakeholders (colleagues, clients, and local businesses), draw strength from professional identity to sustain the field, and step into intentional mentorship earlier.</li>
+      </ul>
+    </section>
+
+    <div class="hint">Use &larr; / &rarr; arrow keys or buttons below to navigate</div>
+  </main>
+
+  <footer>
+    <button class="nav-btn" id="prevBtn" type="button">&larr; Previous</button>
+    <div class="dots" id="dots" role="tablist" aria-label="Slide navigation"></div>
+    <button class="nav-btn" id="nextBtn" type="button">Next &rarr;</button>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('dots');
+
+    let currentIndex = 0;
+
+    // Build navigation dots
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (idx === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+      dot.addEventListener('click', () => goToSlide(idx));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(dotsContainer.querySelectorAll('.dot'));
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentIndex].classList.remove('active');
+      dots[currentIndex].classList.remove('active');
+
+      currentIndex = index;
+
+      slides[currentIndex].classList.add('active');
+      dots[currentIndex].classList.add('active');
+      counter.textContent = `${currentIndex + 1} / ${slides.length}`;
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === slides.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        goToSlide(currentIndex + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToSlide(currentIndex - 1);
+      }
+    });
+
+    // Initialize button states
+    goToSlide(0);
+  </script>
+</body>
+</html>
